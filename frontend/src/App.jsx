@@ -33,6 +33,7 @@ const dummyBooks = [
 function App() {
   let currentYear = new Date().getFullYear();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  let bookCount = dummyBooks.length;
 
   return (
     <>
@@ -41,7 +42,7 @@ function App() {
           currentYear={currentYear}
           onOpenModal={() => setIsModalOpen(true)}
         />
-        <Subheader currentYear={currentYear} />
+        <Subheader currentYear={currentYear} bookCount={bookCount} />
         <div className="container book-grid">
           {dummyBooks.map((book) => (
             <BookCard key={book.id} book={book} />
