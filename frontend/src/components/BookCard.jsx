@@ -1,6 +1,22 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 
-function BookCard({ book }) {
+function BookCard({ book, onDelete, onEditClick }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Closing dropdown menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  });
+
   // Star rating system
   const renderStars = (score) => {
     const stars = [];
@@ -25,8 +41,11 @@ function BookCard({ book }) {
 
   return (
     <div className="card">
-      <div className="card-actions">
-        <button className="menu-dots-btn">
+      <div className="card-actions" ref={menuRef}>
+        <button
+          className="menu-dots-btn"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -43,10 +62,16 @@ function BookCard({ book }) {
             <circle cx="12" cy="19" r="1" />
           </svg>
         </button>
-        <div className="dropdown-menu">
-          <button className="edit-btn">Edit</button>
-          <button className="delete-btn">Delete</button>
-        </div>
+        {isMenuOpen && (
+          <div className="dropdown-menu">
+            <button className="edit-btn" onClick={onEditClick}>
+              Edit
+            </button>
+            <button className="delete-btn" onClick={() => onDelete(book.id)}>
+              Delete
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="card-image">

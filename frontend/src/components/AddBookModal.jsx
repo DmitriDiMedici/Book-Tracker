@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 
-function AddBookModal({ isOpen, onClose }) {
+function AddBookModal({ isOpen, onClose, onAdd }) {
   const modalRef = useRef(null);
 
   const [rating, setRating] = useState(0);
@@ -22,6 +22,18 @@ function AddBookModal({ isOpen, onClose }) {
     return isHalf ? baseValue - 0.5 : baseValue;
   };
 
+  //Adding stuff
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const newBook = Object.fromEntries(formData.entries());
+
+    onAdd(newBook);
+    e.target.reset();
+    setRating(0);
+  };
+
   return (
     <dialog
       ref={modalRef}
@@ -41,7 +53,7 @@ function AddBookModal({ isOpen, onClose }) {
         </button>
       </div>
 
-      <form id="book-modal-form">
+      <form id="book-modal-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="title">Book Title</label>
           <div className="input-with-btn">
