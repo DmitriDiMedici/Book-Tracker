@@ -3,8 +3,15 @@ import React, { useRef, useEffect, useState } from "react";
 function AddBookModal({ isOpen, onClose, onAdd }) {
   const modalRef = useRef(null);
 
+  // Stars states
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
+
+  // Form states
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
+  const [coverUrl, setCoverUrl] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -22,15 +29,71 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
     return isHalf ? baseValue - 0.5 : baseValue;
   };
 
+  // OpenLibrary Stuff
+  const searchOpenLibrary = async () => {
+    const cleanTitle = title.trim();
+    const cleanAuthor = author.trim();
+
+    if (!cleanTitle && !cleanAuthor) {
+      alert("Please write a title first");
+      return;
+    }
+
+    setIsSearching(true);
+
+    try {
+      // Building the url for openlibrary api
+      const params = new URLSearchParams();
+      if (cleanTitle) params.append("title", cleanTitle);
+      if (cleanAuthor) params.append("author", cleanAuthor);
+      params.append("limit", "1");
+
+      const response = await fetch(
+        `https://openlibrary.org/search.json?${params.toString()}`,
+      );
+      const data = await response.json();
+
+      if (data.docs && data.docs.length > 0) {
+        const bookData = data.docs[0];
+
+        if (bookData.title && !title.trim()) {
+          setTitle(bookData.title);
+        }
+
+        if (bookData.author_name && !author.trim()) {
+          setAuthor(bookData.author_name[0]);
+        }
+
+        if (bookData.cover_i) {
+          setCoverUrl(
+            `https://covers.openlibrary.org/b/id/${bookData.cover_i}-L.jpg`,
+          );
+        } else {
+          alert("Book found but no cover available");
+        }
+      } else {
+        alert("No books found with that title");
+      }
+    } catch (error) {
+      console.error("Error consulting OpenLibrary:", error);
+      alert("Failed to recover the book.");
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   //Adding stuff
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const formData = new FormData(e.target);
     const newBook = Object.fromEntries(formData.entries());
-
     onAdd(newBook);
+
     e.target.reset();
+    setTitle("");
+    setAuthor("");
+    setCoverUrl("");
     setRating(0);
   };
 
@@ -62,6 +125,8 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
               id="title"
               name="title"
               placeholder="Enter book title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
               required
             />
             <button
@@ -69,21 +134,26 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
               className="search-api-btn"
               id="search-title-btn"
               title="Auto-fill from Open Library"
+              onClick={searchOpenLibrary}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              {isSearching ? (
+                "⏳"
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              )}
             </button>
           </div>
         </div>
@@ -95,6 +165,8 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
               id="author"
               name="author"
               placeholder="Enter author name"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
               required
             />
             <button
@@ -102,21 +174,26 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
               className="search-api-btn"
               id="search-title-btn"
               title="Auto-fill from Open Library"
+              onClick={searchOpenLibrary}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              {isSearching ? (
+                "⏳"
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              )}
             </button>
           </div>
         </div>
@@ -127,6 +204,8 @@ function AddBookModal({ isOpen, onClose, onAdd }) {
             id="cover_url"
             name="cover_url"
             placeholder="https://example.com/cover.jpg"
+            value={coverUrl}
+            onChange={(e) => setCoverUrl(e.target.value)}
             required
           />
         </div>
