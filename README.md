@@ -3,7 +3,8 @@
 A full-stack web application designed to keep track of every book you read throughout the year. Log your reading journey, rate your favorite books, and write personal reviews.
 
 ## Preview
-<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/7094d909-0382-442c-90bd-bbe3e57cf760" />
+<img width="798" height="412" alt="Books-ezgif com-crop" src="https://github.com/user-attachments/assets/74217631-25ed-4783-a979-b943e46b0562" />
+
 
 
 
