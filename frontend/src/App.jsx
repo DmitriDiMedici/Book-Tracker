@@ -114,11 +114,13 @@ function App() {
         </div>
       </main>
       <Footer />
-      <AddBookModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onAdd={handleAddBook}
-      />
+      {isModalOpen && (
+        <AddBookModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onAdd={handleAddBook}
+        />
+      )}
       <EditBookModal
         key={bookToEdit ? bookToEdit.id : "empty-modal"}
         isOpen={isEditModalOpen}
