@@ -9,14 +9,17 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-const db = new pg.Client({
+const { Pool } = pg;
+const db = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: {
     rejectUnauthorized: false,
   },
 });
 
-db.connect();
+db.on("error", (err, client) => {
+  console.error("Error connecting to DB: ", err.message);
+});
 
 let currentYear = new Date().getFullYear();
 

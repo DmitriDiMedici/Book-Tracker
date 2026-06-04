@@ -27,7 +27,7 @@ function App() {
       }
     };
     fetchBooks();
-  }, []);
+  });
 
   // Data Handlers
   const handleDeleteBook = async (id) => {
