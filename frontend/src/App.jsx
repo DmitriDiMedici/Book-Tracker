@@ -13,11 +13,13 @@ function App() {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [bookToEdit, setBookToEdit] = useState(null);
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   // Fetching data from server API
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/books");
+        const response = await fetch(API_URL);
         const data = await response.json();
         setBooks(data);
       } catch (error) {
@@ -30,7 +32,7 @@ function App() {
   // Data Handlers
   const handleDeleteBook = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/api/books/${id}`, {
+      const response = await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
       });
 
@@ -46,7 +48,7 @@ function App() {
 
   const handleAddBook = async (newBook) => {
     try {
-      const response = await fetch("http://localhost:3000/api/books", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -68,7 +70,7 @@ function App() {
 
   const handleEditBook = async (id, updatedBook) => {
     try {
-      const response = await fetch(`http://localhost:3000/api/books/${id}`, {
+      const response = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
