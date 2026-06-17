@@ -3,9 +3,9 @@ import React from "react";
 function Header({ currentYear, onOpenModal }) {
   return (
     <header>
-      <div class="container top-header">
-        <div class="title">
-          <div class="icon">
+      <div className="container top-header">
+        <div className="title">
+          <div className="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -22,14 +22,22 @@ function Header({ currentYear, onOpenModal }) {
               <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
             </svg>
           </div>
-          <div class="title-text">
+          <div className="title-text">
             <h1>Book tracker</h1>
             <h2>Books read in {currentYear}</h2>
           </div>
         </div>
-        <a href="#" class="add-button" id="open-modal-btn">
-          <div class="button-content">
-            <div class="button-icon">
+        <a
+          href="#"
+          className="add-button"
+          id="open-modal-btn"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenModal();
+          }}
+        >
+          <div className="button-content">
+            <div className="button-icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -46,9 +54,7 @@ function Header({ currentYear, onOpenModal }) {
                 <path d="M12 5v14" />
               </svg>
             </div>
-            <div class="button-text" onClick={onOpenModal}>
-              Add new book
-            </div>
+            <div className="button-text">Add new book</div>
           </div>
         </a>
       </div>

@@ -445,3 +445,87 @@ h1 {
   cursor: not-allowed;
   pointer-events: none;
 }
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    flex-direction: row;
+    height: 185px;
+  }
+
+  .card-image {
+    width: 110px;
+    min-width: 110px;
+    border-radius: 13px 0 0 13px;
+    aspect-ratio: unset;
+  }
+
+  .card-image img {
+    height: 100%;
+  }
+
+  .card-title {
+    white-space: normal;
+    padding-right: 25px;
+    font-size: 0.95rem;
+  }
+
+  .card-body {
+    padding: 10px 15px;
+    gap: 4px;
+    justify-content: flex-start;
+  }
+
+  .card-text {
+    -webkit-line-clamp: 2;
+    margin: 5px 0;
+  }
+
+  .menu-dots-btn {
+    top: 5px;
+    right: 5px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .top-header {
+    justify-content: center;
+  }
+
+  .add-button {
+    display: flex;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(114, 4, 193, 0.4);
+    z-index: 100;
+  }
+
+  .button-text {
+    display: none;
+  }
+
+  .button-icon {
+    margin: 0;
+  }
+
+  .button-icon svg {
+    width: 24px;
+    height: auto;
+  }
+
+  .book-grid {
+    padding-bottom: 100px;
+  }
+}
